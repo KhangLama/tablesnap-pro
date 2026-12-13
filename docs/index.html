@@ -3,147 +3,838 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TableSnap Pro – Instant Web Table & List Data Exporter for Chrome</title>
+  <title>TableSnap Pro – Free &amp; Open-Source Web Table &amp; List Exporter</title>
+  <meta name="description" content="100% free &amp; open-source Chrome extension to extract web tables and repeating lists to CSV, Excel (.xlsx), JSON, or Markdown in 1 click. Zero tracking, 100% local." />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/KhangLama/tablesnap-pro/master/icons/icon-48.png" />
   <style>
     :root {
-      --bg: #0B0F19;
-      --card: #151C2C;
+      --bg: #080C17;
+      --bg-card: #111827;
+      --bg-elevated: #1B2438;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(129, 140, 248, 0.35);
       --primary: #4F46E5;
+      --primary-light: #818CF8;
       --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
       --text: #F8FAFC;
       --muted: #94A3B8;
+      --radius: 14px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(79, 70, 229, 0.25), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 85% 20%, rgba(16, 185, 129, 0.12), transparent 65%);
       color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
     header {
-      padding: 24px 0;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 12, 23, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      height: 68px;
     }
-    .brand { font-size: 20px; font-weight: 800; color: #FFF; text-decoration: none; }
-    .nav-links a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 14px; }
-    .nav-links a:hover { color: #FFF; }
-    .hero { text-align: center; padding: 80px 0 60px; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #4F46E5, #10B981);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .oss-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-cta {
+      background: rgba(79, 70, 229, 0.18);
+      border: 1px solid var(--border-strong);
+      color: #C7D2FE !important;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary);
+      color: #FFFFFF !important;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 56px;
+      text-align: center;
+    }
+
     .eyebrow {
-      display: inline-block;
-      background: rgba(79,70,229,0.2);
-      color: #A5B4FC;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(79, 70, 229, 0.15);
+      border: 1px solid var(--border-strong);
+      color: #C7D2FE;
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
-    h1 { font-size: 46px; font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
-    .subtitle { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 auto 34px; }
-    .cta-group { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin: 0 auto 20px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
     .btn {
-      padding: 14px 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
       border-radius: 10px;
       font-weight: 700;
       text-decoration: none;
-      font-size: 16px;
+      font-size: 15px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
-    .btn-primary { background: var(--primary); color: #FFF; }
-    .btn-pro { background: var(--emerald); color: #052E16; }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4F46E5, #6366F1);
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #4338CA, #4F46E5);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .hero-meta {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Interactive Demo Window */
+    .demo-shell {
+      margin: 48px auto 0;
+      max-width: 920px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+      text-align: left;
+    }
+
+    .demo-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: #0D1322;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .window-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot-r { background: #EF4444; }
+    .dot-y { background: #F59E0B; }
+    .dot-g { background: #10B981; }
+
+    .demo-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+
+    .format-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: #FFFFFF;
+      border-color: var(--border-strong);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .demo-body {
+      padding: 20px;
+      background: #090E1A;
+    }
+
+    .demo-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table.preview-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.preview-grid th {
+      background: #1B2438;
+      color: #E2E8F0;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.preview-grid td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: #CBD5E1;
+    }
+
+    table.preview-grid tr:last-child td {
+      border-bottom: none;
+    }
+
+    .code-preview {
+      margin: 0;
+      padding: 16px;
+      border-radius: 10px;
+      background: #0D1322;
+      border: 1px solid var(--border);
+      color: #E2E8F0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .demo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: #0D1322;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .copy-mini {
+      background: var(--emerald-soft);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-mini:hover {
+      background: rgba(16, 185, 129, 0.25);
+    }
+
+    /* Sections */
+    section.block {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 24px;
-      padding: 40px 0 80px;
+      gap: 20px;
     }
+
     .card {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 14px;
-      padding: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .card h3 { font-size: 19px; margin-bottom: 10px; }
-    .card p { color: var(--muted); font-size: 15px; }
-    footer {
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 32px 0;
-      text-align: center;
+
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(79, 70, 229, 0.15);
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
       color: var(--muted);
-      font-size: 14px;
+      font-size: 14.5px;
     }
-    footer a { color: #A5B4FC; text-decoration: none; }
+
+    /* Install steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 15.5px;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .step-card code {
+      background: #090E1A;
+      color: #A5B4FC;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    /* Open Source Banner */
+    .oss-banner {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.18), rgba(16, 185, 129, 0.12));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 40px 28px;
+      text-align: center;
+    }
+
+    .oss-banner h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .oss-banner p {
+      color: #CBD5E1;
+      max-width: 600px;
+      margin: 0 auto 24px;
+      font-size: 15.5px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer a {
+      color: #A5B4FC;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 680px) {
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+      .hero {
+        padding: 48px 0 36px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <a href="index.html" class="brand">⚡ TableSnap Pro</a>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">⚡</span>
+        <span>TableSnap Pro</span>
+        <span class="oss-pill">OPEN SOURCE</span>
+      </a>
       <nav class="nav-links">
         <a href="#features">Features</a>
-        <a href="demo-test-page.html">Live Demo</a>
-        <a href="https://github.com/KhangLama/tablesnap-pro" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="privacy.html">Privacy Policy</a>
+        <a href="#install">Install</a>
+        <a href="demo-test-page.html">Demo Page</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/KhangLama/tablesnap-pro" target="_blank" rel="noopener noreferrer" class="nav-cta">GitHub ★</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
+  <main class="container">
     <section class="hero">
-      <span class="eyebrow">100% FREE &amp; OPEN SOURCE • MANIFEST V3 SIDE PANEL</span>
-      <h1>Turn Any Web Table or Repeating List into Clean Spreadsheets</h1>
+      <span class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        100% Free &amp; Open Source • Chrome Manifest V3 Side Panel
+      </span>
+      <h1>Extract Any Web Table or List into Clean Spreadsheets</h1>
       <p class="subtitle">
-        One-click extraction for HTML tables, e-commerce product grids, directory listings, and search results. Export instantly to CSV, Google Sheets, Excel (.xlsx), JSON, or Markdown — completely free, no paywalls, no tracking.
+        One-click data extraction for HTML tables, product grids, and repeating lists. Export unlimited rows to CSV, Google Sheets, Native Excel (.xlsx), JSON, or Markdown — completely free, 100% local, zero tracking.
       </p>
+
       <div class="cta-group">
-        <a href="https://github.com/KhangLama/tablesnap-pro" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Source on GitHub</a>
-        <a href="demo-test-page.html" class="btn btn-pro">Try Live Demo Page</a>
+        <a href="https://github.com/KhangLama/tablesnap-pro" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <span>⭐ View Source on GitHub</span>
+        </a>
+        <a href="demo-test-page.html" class="btn btn-secondary">
+          <span>🧪 Open Live Demo Page</span>
+        </a>
       </div>
 
-      <div style="margin-top: 44px;">
-        <video
-          src="tablesnap-pro-demo.mp4"
-          controls
-          autoplay
-          loop
-          muted
-          playsinline
-          style="width: 100%; max-width: 920px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 20px 50px rgba(0,0,0,0.5);"
-        ></video>
+      <div class="hero-meta">
+        <span>✓ MIT Licensed</span>
+        <span>✓ Zero External API Calls</span>
+        <span>✓ Pure Vanilla JS (~22 KB)</span>
+        <span>✓ All Export Formats Unlocked</span>
+      </div>
+
+      <!-- Interactive Output Format Preview -->
+      <div class="demo-shell">
+        <div class="demo-topbar">
+          <div style="display: flex; align-items: center;">
+            <div class="window-dots">
+              <span class="dot dot-r"></span>
+              <span class="dot dot-y"></span>
+              <span class="dot dot-g"></span>
+            </div>
+            <span class="demo-title">TableSnap Pro — Live Export Preview</span>
+          </div>
+          <div class="format-tabs" role="tablist">
+            <button class="tab-btn active" data-tab="table">Side Panel Preview</button>
+            <button class="tab-btn" data-tab="csv">CSV</button>
+            <button class="tab-btn" data-tab="json">JSON</button>
+            <button class="tab-btn" data-tab="md">Markdown</button>
+          </div>
+        </div>
+
+        <div class="demo-body">
+          <div id="view-table" class="demo-table-wrap">
+            <table class="preview-grid">
+              <thead>
+                <tr>
+                  <th>Product Name</th>
+                  <th>Category</th>
+                  <th>Format Support</th>
+                  <th>License</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>TableSnap Pro</td>
+                  <td>Chrome Extension</td>
+                  <td>CSV, TSV, XLSX, JSON, MD</td>
+                  <td>100% Free (MIT)</td>
+                </tr>
+                <tr>
+                  <td>Visual Picker</td>
+                  <td>DOM Selector</td>
+                  <td>Tables, Grids, Cards</td>
+                  <td>Included</td>
+                </tr>
+                <tr>
+                  <td>Auto-Pagination</td>
+                  <td>Multi-Page Harvester</td>
+                  <td>Next Button &amp; Infinite Scroll</td>
+                  <td>Included</td>
+                </tr>
+                <tr>
+                  <td>1-Click Cleaner</td>
+                  <td>Data Hygiene</td>
+                  <td>Dedupe, Trim, Drop Empty Cols</td>
+                  <td>Included</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <pre id="view-code" class="code-preview hidden"></pre>
+        </div>
+
+        <div class="demo-footer">
+          <span id="demo-status">4 rows × 4 columns • Processed 100% locally in browser memory</span>
+          <button id="btn-copy-sample" class="copy-mini">📋 Copy Sample Output</button>
+        </div>
       </div>
     </section>
 
-    <section id="features" class="grid">
-      <div class="card">
-        <h3>🔍 Automatic Table &amp; List Detection</h3>
-        <p>Automatically detects standard HTML tables as well as modern repeating CSS grids, product cards, and directory lists on any website.</p>
+    <section id="features" class="block">
+      <div class="section-head">
+        <h2>Everything You Need, Completely Unlocked</h2>
+        <p>No subscriptions, no license keys, no row limits. Every power tool is free for everyone.</p>
       </div>
-      <div class="card">
-        <h3>🎯 Interactive Visual Picker</h3>
-        <p>Hover and click any section on a webpage to immediately capture repeating items into structured rows and columns inside the Side Panel.</p>
-      </div>
-      <div class="card">
-        <h3>📗 Native Excel (.xlsx), CSV, JSON &amp; Markdown</h3>
-        <p>Export unlimited rows to UTF-8 CSV, Clipboard (TSV), native styled Excel workbooks, JSON arrays, and Markdown tables — all unlocked for free.</p>
-      </div>
-      <div class="card">
-        <h3>🔄 Auto-Pagination &amp; Infinite Scroll</h3>
-        <p>Harvest multi-page tables and infinite-scroll lists automatically without manually copying page by page.</p>
-      </div>
-      <div class="card">
-        <h3>✨ 1-Click Data Cleaning</h3>
-        <p>Deduplicate identical rows, trim messy whitespace, and strip empty columns before downloading your file.</p>
-      </div>
-      <div class="card">
-        <h3>🔒 100% Local &amp; Private</h3>
-        <p>All data extraction happens locally inside your browser. Your scraped tables and browsing activity are never uploaded to any external server.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">🔍</div>
+          <h3>Automatic Table &amp; List Detection</h3>
+          <p>Instantly detects standard HTML tables as well as modern CSS grids, product cards, search results, and directory lists.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>Interactive Visual Picker</h3>
+          <p>Hover and click any repeating element on a webpage to immediately capture structured rows and columns into the Side Panel.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📗</div>
+          <h3>Native Excel (.xlsx), CSV, JSON &amp; MD</h3>
+          <p>Built-in pure JS OpenXML generator for styled Excel workbooks, UTF-8 CSV, TSV clipboard copy, JSON arrays, and Markdown tables.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔄</div>
+          <h3>Auto-Pagination &amp; Infinite Scroll</h3>
+          <p>Automatically scroll down or click "Next Page" to merge multi-page lists into one unified dataset.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">✨</div>
+          <h3>1-Click Clean &amp; Dedupe</h3>
+          <p>Remove duplicate rows, normalize whitespace, and strip completely empty columns before exporting.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3>100% Local &amp; Private</h3>
+          <p>Zero backend, zero analytics, zero external requests. Everything runs locally inside your browser.</p>
+        </div>
       </div>
     </section>
 
-    <footer>
-      <p>TableSnap Pro is open-source software (MIT License) by <a href="https://github.com/KhangLama" target="_blank" rel="noopener noreferrer">KhangLama</a> • Contact: <a href="mailto:lamminhkhang123a@gmail.com">lamminhkhang123a@gmail.com</a> • <a href="privacy.html">Privacy Policy</a></p>
-    </footer>
-  </div>
+    <section id="install" class="block">
+      <div class="section-head">
+        <h2>Quick Start in 30 Seconds</h2>
+        <p>Load unpacked directly from GitHub or install from the Chrome Web Store.</p>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h3>Clone the Repository</h3>
+          <p>Run <code>git clone https://github.com/KhangLama/tablesnap-pro.git</code> on your machine.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h3>Open Chrome Extensions</h3>
+          <p>Navigate to <code>chrome://extensions</code> and toggle <strong>Developer mode</strong> on.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h3>Load Unpacked</h3>
+          <p>Click <strong>Load unpacked</strong> and select the cloned <code>tablesnap-pro</code> directory.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">4</span>
+          <h3>Click &amp; Export</h3>
+          <p>Open any webpage (or our <a href="demo-test-page.html" style="color:#A5B4FC;">Demo Page</a>) and click the TableSnap Pro icon.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="oss-banner">
+        <h2>Built in the Open. Free Forever.</h2>
+        <p>
+          TableSnap Pro is maintained by <strong>KhangLama</strong> under the MIT License. Star the repo, report issues, or contribute pull requests on GitHub.
+        </p>
+        <div class="cta-group" style="margin-bottom: 0;">
+          <a href="https://github.com/KhangLama/tablesnap-pro" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Contribute on GitHub
+          </a>
+          <a href="mailto:lamminhkhang123a@gmail.com" class="btn btn-secondary">
+            ✉️ lamminhkhang123a@gmail.com
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        TableSnap Pro — Open-Source (MIT License) by
+        <a href="https://github.com/KhangLama" target="_blank" rel="noopener noreferrer">KhangLama</a>
+      </div>
+      <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+        <a href="https://github.com/KhangLama/tablesnap-pro" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:lamminhkhang123a@gmail.com">Contact</a>
+        <a href="demo-test-page.html">Demo Page</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const SAMPLES = {
+        csv: [
+          'Product Name,Category,Format Support,License',
+          'TableSnap Pro,Chrome Extension,"CSV, TSV, XLSX, JSON, MD",100% Free (MIT)',
+          'Visual Picker,DOM Selector,"Tables, Grids, Cards",Included',
+          'Auto-Pagination,Multi-Page Harvester,Next Button & Infinite Scroll,Included',
+          '1-Click Cleaner,Data Hygiene,"Dedupe, Trim, Drop Empty Cols",Included'
+        ].join('\n'),
+        json: JSON.stringify([
+          { 'Product Name': 'TableSnap Pro', Category: 'Chrome Extension', 'Format Support': 'CSV, TSV, XLSX, JSON, MD', License: '100% Free (MIT)' },
+          { 'Product Name': 'Visual Picker', Category: 'DOM Selector', 'Format Support': 'Tables, Grids, Cards', License: 'Included' },
+          { 'Product Name': 'Auto-Pagination', Category: 'Multi-Page Harvester', 'Format Support': 'Next Button & Infinite Scroll', License: 'Included' },
+          { 'Product Name': '1-Click Cleaner', Category: 'Data Hygiene', 'Format Support': 'Dedupe, Trim, Drop Empty Cols', License: 'Included' }
+        ], null, 2),
+        md: [
+          '| Product Name | Category | Format Support | License |',
+          '| --- | --- | --- | --- |',
+          '| TableSnap Pro | Chrome Extension | CSV, TSV, XLSX, JSON, MD | 100% Free (MIT) |',
+          '| Visual Picker | DOM Selector | Tables, Grids, Cards | Included |',
+          '| Auto-Pagination | Multi-Page Harvester | Next Button & Infinite Scroll | Included |',
+          '| 1-Click Cleaner | Data Hygiene | Dedupe, Trim, Drop Empty Cols | Included |'
+        ].join('\n')
+      };
+
+      let activeTab = 'table';
+      const tabs = document.querySelectorAll('.tab-btn');
+      const viewTable = document.getElementById('view-table');
+      const viewCode = document.getElementById('view-code');
+      const copyBtn = document.getElementById('btn-copy-sample');
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          tabs.forEach((b) => b.classList.toggle('active', b === btn));
+          if (activeTab === 'table') {
+            viewTable.classList.remove('hidden');
+            viewCode.classList.add('hidden');
+          } else {
+            viewTable.classList.add('hidden');
+            viewCode.classList.remove('hidden');
+            viewCode.textContent = SAMPLES[activeTab];
+          }
+        });
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        const text = activeTab === 'table' ? SAMPLES.csv : SAMPLES[activeTab];
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = '✓ Copied!';
+          setTimeout(() => { copyBtn.textContent = '📋 Copy Sample Output'; }, 1800);
+        } catch (_) {
+          copyBtn.textContent = 'Copy unavailable';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
