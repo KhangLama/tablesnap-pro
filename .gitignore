@@ -1,0 +1,11 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build & packaging artifacts
+dist/
+*.zip
+
+# Python
+__pycache__/
+*.pyc

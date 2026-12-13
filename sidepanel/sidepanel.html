@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableSnap Pro – Data Exporter</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="../icons/icon-48.png" alt="TableSnap Logo" class="brand-logo" />
+        <div>
+          <div class="brand-title-row">
+            <h1>TableSnap Pro</h1>
+            <span class="badge badge-oss">OPEN SOURCE</span>
+          </div>
+          <p class="brand-subtitle">Instant Table &amp; List Data Exporter</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Scan & Visual Picker Toolbar -->
+    <section class="action-bar">
+      <button id="btn-scan-page" class="btn btn-primary">
+        <span>🔍 Rescan Page</span>
+      </button>
+      <button id="btn-visual-picker" class="btn btn-secondary">
+        <span>🎯 Visual Picker</span>
+      </button>
+    </section>
+
+    <!-- Detected Datasets Selector -->
+    <section class="dataset-section">
+      <div class="section-header">
+        <label for="dataset-select">Detected Tables &amp; Lists</label>
+        <span id="dataset-count-label" class="count-pill">0 found</span>
+      </div>
+      <select id="dataset-select" class="dataset-select">
+        <option value="">Scanning active tab...</option>
+      </select>
+      <div id="dataset-meta" class="dataset-meta">
+        <span id="meta-rows">0 rows</span>
+        <span>•</span>
+        <span id="meta-cols">0 columns</span>
+        <span>•</span>
+        <span id="meta-type">HTML Table</span>
+      </div>
+    </section>
+
+    <!-- Data Cleaning & Auto-Pagination Toolbar -->
+    <section class="tools-section">
+      <div class="section-header">
+        <span>Smart Data Tools</span>
+        <span class="free-tag">ALL UNLOCKED</span>
+      </div>
+      <div class="tools-grid">
+        <button id="btn-clean-data" class="tool-chip" title="Remove duplicate rows, trim extra whitespace, and drop empty columns">
+          <span>✨ 1-Click Clean &amp; Dedupe</span>
+        </button>
+        <button id="btn-auto-paginate" class="tool-chip" title="Automatically scroll or click Next Page to merge multi-page data">
+          <span>🔄 Auto-Paginate (5 Pages)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Live Data Preview Table -->
+    <section class="preview-section">
+      <div class="section-header">
+        <span>Live Data Preview</span>
+        <input type="search" id="search-filter" class="search-input" placeholder="Filter rows..." />
+      </div>
+      <div id="preview-wrapper" class="preview-wrapper">
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon">📊</div>
+          <p class="empty-title">No tables or lists selected yet</p>
+          <p class="empty-desc">Click <strong>Rescan Page</strong> or use <strong>Visual Picker</strong> to click any table, product grid, or repeating list on the webpage.</p>
+        </div>
+        <table id="preview-table" class="preview-table hidden">
+          <thead id="preview-thead"></thead>
+          <tbody id="preview-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Export Bar (All Formats Free & Unlimited) -->
+    <footer class="export-footer">
+      <div class="export-group-label">
+        <span>Export &amp; Copy</span>
+        <span class="free-tag">100% Free &amp; Unlimited</span>
+      </div>
+      <div class="export-row">
+        <button id="btn-export-csv" class="btn-export btn-export-free">
+          <span>📥 Export CSV</span>
+          <small>UTF-8 BOM</small>
+        </button>
+        <button id="btn-copy-clipboard" class="btn-export btn-export-free">
+          <span>📋 Copy to Sheets</span>
+          <small>TSV Clipboard</small>
+        </button>
+      </div>
+
+      <div class="export-row export-row-3">
+        <button id="btn-export-xlsx" class="btn-export btn-export-pro">
+          <span>📗 Excel (.xlsx)</span>
+          <small>Workbook</small>
+        </button>
+        <button id="btn-export-json" class="btn-export btn-export-pro">
+          <span>🧩 JSON</span>
+          <small>Array</small>
+        </button>
+        <button id="btn-export-md" class="btn-export btn-export-pro">
+          <span>📝 Markdown</span>
+          <small>Table</small>
+        </button>
+      </div>
+
+      <div class="contact-bar">
+        <span>Open Source by <a href="https://github.com/KhangLama/tablesnap-pro" target="_blank" rel="noopener noreferrer">KhangLama</a></span>
+        <span>•</span>
+        <a href="mailto:lamminhkhang123a@gmail.com">lamminhkhang123a@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Status Banner / Toast inside Side Panel -->
+  <div id="panel-toast" class="panel-toast hidden"></div>
+
+  <script src="exporters.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

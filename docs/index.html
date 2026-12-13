@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableSnap Pro – Instant Web Table & List Data Exporter for Chrome</title>
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --card: #151C2C;
+      --primary: #4F46E5;
+      --emerald: #10B981;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+    header {
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand { font-size: 20px; font-weight: 800; color: #FFF; text-decoration: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 14px; }
+    .nav-links a:hover { color: #FFF; }
+    .hero { text-align: center; padding: 80px 0 60px; }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(79,70,229,0.2);
+      color: #A5B4FC;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 46px; font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
+    .subtitle { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 auto 34px; }
+    .cta-group { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 16px;
+    }
+    .btn-primary { background: var(--primary); color: #FFF; }
+    .btn-pro { background: var(--emerald); color: #052E16; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      padding: 40px 0 80px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .card h3 { font-size: 19px; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 15px; }
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer a { color: #A5B4FC; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="index.html" class="brand">⚡ TableSnap Pro</a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="demo-test-page.html">Live Demo</a>
+        <a href="https://github.com/KhangLama/tablesnap-pro" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">100% FREE &amp; OPEN SOURCE • MANIFEST V3 SIDE PANEL</span>
+      <h1>Turn Any Web Table or Repeating List into Clean Spreadsheets</h1>
+      <p class="subtitle">
+        One-click extraction for HTML tables, e-commerce product grids, directory listings, and search results. Export instantly to CSV, Google Sheets, Excel (.xlsx), JSON, or Markdown — completely free, no paywalls, no tracking.
+      </p>
+      <div class="cta-group">
+        <a href="https://github.com/KhangLama/tablesnap-pro" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Source on GitHub</a>
+        <a href="demo-test-page.html" class="btn btn-pro">Try Live Demo Page</a>
+      </div>
+
+      <div style="margin-top: 44px;">
+        <video
+          src="tablesnap-pro-demo.mp4"
+          controls
+          autoplay
+          loop
+          muted
+          playsinline
+          style="width: 100%; max-width: 920px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 20px 50px rgba(0,0,0,0.5);"
+        ></video>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>🔍 Automatic Table &amp; List Detection</h3>
+        <p>Automatically detects standard HTML tables as well as modern repeating CSS grids, product cards, and directory lists on any website.</p>
+      </div>
+      <div class="card">
+        <h3>🎯 Interactive Visual Picker</h3>
+        <p>Hover and click any section on a webpage to immediately capture repeating items into structured rows and columns inside the Side Panel.</p>
+      </div>
+      <div class="card">
+        <h3>📗 Native Excel (.xlsx), CSV, JSON &amp; Markdown</h3>
+        <p>Export unlimited rows to UTF-8 CSV, Clipboard (TSV), native styled Excel workbooks, JSON arrays, and Markdown tables — all unlocked for free.</p>
+      </div>
+      <div class="card">
+        <h3>🔄 Auto-Pagination &amp; Infinite Scroll</h3>
+        <p>Harvest multi-page tables and infinite-scroll lists automatically without manually copying page by page.</p>
+      </div>
+      <div class="card">
+        <h3>✨ 1-Click Data Cleaning</h3>
+        <p>Deduplicate identical rows, trim messy whitespace, and strip empty columns before downloading your file.</p>
+      </div>
+      <div class="card">
+        <h3>🔒 100% Local &amp; Private</h3>
+        <p>All data extraction happens locally inside your browser. Your scraped tables and browsing activity are never uploaded to any external server.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>TableSnap Pro is open-source software (MIT License) by <a href="https://github.com/KhangLama" target="_blank" rel="noopener noreferrer">KhangLama</a> • Contact: <a href="mailto:lamminhkhang123a@gmail.com">lamminhkhang123a@gmail.com</a> • <a href="privacy.html">Privacy Policy</a></p>
+    </footer>
+  </div>
+</body>
+</html>
